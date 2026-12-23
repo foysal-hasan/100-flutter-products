@@ -1,0 +1,123 @@
+import 'package:wordsmith/core/core.dart';
+
+Json _root(
+  String id,
+  String form,
+  String language,
+  String meaning,
+  String note,
+) => {
+  'id': id,
+  'form': form,
+  'language': language,
+  'meaning': meaning,
+  'note': note,
+};
+
+final seedRoots = [
+  _root(
+    'loqu',
+    'loqu, locut',
+    'Latin',
+    'to speak',
+    'From loqui. The participle locutus gives locution and elocution.',
+  ),
+  _root(
+    'luc',
+    'luc, lum',
+    'Latin',
+    'light',
+    'From lux and lumen, both meaning light. It turned into a word for clarity of thought.',
+  ),
+  _root(
+    'spec',
+    'spec, spic',
+    'Latin',
+    'to look',
+    'From specere. The vowel weakens to i after a prefix, as in conspicuous.',
+  ),
+  _root(
+    'flu',
+    'flu, flux',
+    'Latin',
+    'to flow',
+    'From fluere. It also runs through fluent, influence and fluctuate.',
+  ),
+  _root(
+    'anim',
+    'anim',
+    'Latin',
+    'mind, spirit',
+    'From animus, mind, and anima, breath. Animals are, literally, things that breathe.',
+  ),
+  _root(
+    'chron',
+    'chron',
+    'Greek',
+    'time',
+    'From khronos. A chronicle is a record in order of time.',
+  ),
+  _root(
+    'bene',
+    'bene',
+    'Latin',
+    'well, good',
+    'The adverb bene, well, starts words of kindness and advantage.',
+  ),
+  _root(
+    'mal',
+    'mal',
+    'Latin',
+    'bad, badly',
+    'From malus and male, the opposite of bene.',
+  ),
+  _root(
+    'vol',
+    'vol',
+    'Latin',
+    'to wish',
+    'From velle, to wish, seen in volition and voluntary.',
+  ),
+  _root(
+    'equ',
+    'equ, aequ',
+    'Latin',
+    'equal',
+    'From aequus, level or equal. Not related to equus, horse.',
+  ),
+  _root(
+    'voc',
+    'voc, vok',
+    'Latin',
+    'voice, to call',
+    'From vox and vocare. To revoke is to call back.',
+  ),
+  _root(
+    'ten',
+    'ten, tain',
+    'Latin',
+    'to hold',
+    'From tenere. Through French it became tain, as in contain and retain.',
+  ),
+  _root(
+    'path',
+    'path',
+    'Greek',
+    'feeling, suffering',
+    'From pathos. Sympathy is feeling with someone.',
+  ),
+  _root(
+    'phil',
+    'phil',
+    'Greek',
+    'loving',
+    'From philos. Philosophy is the love of wisdom.',
+  ),
+  _root(
+    'magn',
+    'magn',
+    'Latin',
+    'great',
+    'From magnus. A magnate is a person of great power.',
+  ),
+];
