@@ -1,0 +1,112 @@
+import 'package:museo/core/core.dart';
+
+const artistRows = <(String, String, int, int?, String, String)>[
+  (
+    'varga',
+    'Elisa Varga',
+    1874,
+    1951,
+    'Ostrel',
+    'Varga painted outdoors in all seasons and kept a daily log of the light. She destroyed a third of her work in 1938 because, she wrote, it was only accurate.',
+  ),
+  (
+    'reeve',
+    'Anton Reeve',
+    1861,
+    1919,
+    'Port Halden',
+    'A harbour pilot who began painting at thirty-four. Reeve ground his own pigments and mixed shell into the whites.',
+  ),
+  (
+    'doss',
+    'Mirela Doss',
+    1889,
+    1962,
+    'Karvas',
+    'Doss taught drawing to factory workers for four decades. Most of her sitters were her students.',
+  ),
+  (
+    'brandt',
+    'Hugo Brandt',
+    1912,
+    1988,
+    'Lindau Works',
+    'Trained as a turbine engineer, Brandt made sculptures that obey the rules of machines but do no work.',
+  ),
+  (
+    'seo',
+    'Yuna Seo',
+    1948,
+    null,
+    'Haejin',
+    'Seo rebuilds heavy industry in felt, wire and thread. Her soft engines are sewn at full scale from memory.',
+  ),
+  (
+    'lins',
+    'Paulo Lins',
+    1930,
+    2004,
+    'Santa Oriel',
+    'Lins cast bronze pairs that look alike and are not. He called weight the one thing a photograph cannot lie about.',
+  ),
+  (
+    'diallo',
+    'Amara Diallo',
+    1971,
+    null,
+    'Saint Orro',
+    'Diallo leaves indigo cloth to tides, rain and traffic, then stops the process with a single wash.',
+  ),
+  (
+    'calder',
+    'Ines Calder',
+    1955,
+    null,
+    'Merrow',
+    'Calder keeps inventories: of blues, of knots, of the names of winds. Each is exhibited complete.',
+  ),
+  (
+    'anwar',
+    'Rafi Anwar',
+    1980,
+    null,
+    'Tarif',
+    'Anwar trained as a sailmaker. His installations are cut to the measurements of rooms that no longer exist.',
+  ),
+  (
+    'holm',
+    'Greta Holm',
+    1899,
+    1976,
+    'Nordvik',
+    'Holm painted only rooms she had lived in, and only after everyone had left them.',
+  ),
+  (
+    'marsh',
+    'Leon Marsh',
+    1928,
+    2011,
+    'Ashgate',
+    'Marsh used exposures of up to nine hours. The people in his photographs are the ones you cannot see.',
+  ),
+  (
+    'okoro',
+    'Zena Okoro',
+    1964,
+    null,
+    'Lake Edda',
+    'Okoro paints colour fields from memory of one valley, then sands them back until the first layer returns.',
+  ),
+];
+
+final List<Json> artistSeed = [
+  for (final (id, name, born, died, place, bio) in artistRows)
+    {
+      'id': id,
+      'name': name,
+      'born': born,
+      'died': died,
+      'place': place,
+      'bio': bio,
+    },
+];
