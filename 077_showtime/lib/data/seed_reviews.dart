@@ -1,0 +1,141 @@
+import 'package:showtime/core/core.dart';
+
+import 'seed_tickets.dart';
+
+Json _review(
+  String id,
+  String movie,
+  String author,
+  int stars,
+  int daysAgo,
+  String text, {
+  bool mine = false,
+  bool spoilers = false,
+}) => {
+  'id': id,
+  'movieId': movie,
+  'author': author,
+  'stars': stars,
+  'text': text,
+  'createdAt': seedDate(daysAgo, 21, 0).toIso8601String(),
+  'isMine': mine,
+  'hasSpoilers': spoilers,
+};
+
+final List<Json> seedReviews = [
+  _review(
+    'r1',
+    'm1',
+    'Dana Whitlock',
+    5,
+    3,
+    'The folding-street sequence made the whole room lean sideways. See it on the biggest screen you can.',
+  ),
+  _review(
+    'r2',
+    'm1',
+    'Piotr Nowak',
+    4,
+    6,
+    'Gorgeous, a little long. The score carries the middle hour.',
+  ),
+  _review(
+    'r3',
+    'm1',
+    'Keiko Brandt',
+    5,
+    9,
+    'The Draughtsman being her older self is seeded from the first shot.',
+    spoilers: true,
+  ),
+  _review(
+    'r4',
+    'm2',
+    'Marisol Vega',
+    5,
+    8,
+    'Quiet, warm and funny. Bring a scarf and a sibling.',
+  ),
+  _review(
+    'r5',
+    'm3',
+    'Theo Lang',
+    4,
+    5,
+    'Ninety minutes of plot in ninety minutes of film. Respect.',
+  ),
+  _review(
+    'r6',
+    'm3',
+    'Aisha Rahman',
+    3,
+    7,
+    'Great stunts. I have questions about the timetable.',
+  ),
+  _review(
+    'r7',
+    'm4',
+    'Dana Whitlock',
+    5,
+    20,
+    'My six-year-old waved at every fountain on the way home.',
+  ),
+  _review(
+    'r8',
+    'm5',
+    'Piotr Nowak',
+    4,
+    2,
+    'Watched the last act through my fingers.',
+  ),
+  _review(
+    'r9',
+    'm6',
+    'Marisol Vega',
+    4,
+    12,
+    'The oven scene. That is the review.',
+  ),
+  _review(
+    'r10',
+    'm8',
+    'Keiko Brandt',
+    5,
+    30,
+    'I would live in this film. Every map is a character.',
+  ),
+  _review('r11', 'm9', 'Theo Lang', 4, 10, 'Small story, enormous sky.'),
+  _review(
+    'mine-m8',
+    'm8',
+    'Alex Morgan',
+    5,
+    8,
+    'Saw it twice. The second time I only watched the coastline.',
+    mine: true,
+  ),
+  _review(
+    'mine-m4',
+    'm4',
+    'Alex Morgan',
+    4,
+    23,
+    'Sweet without being sticky.',
+    mine: true,
+  ),
+  _review(
+    'mine-m7',
+    'm7',
+    'Alex Morgan',
+    3,
+    37,
+    'Loud in a good way. Thin villain.',
+    mine: true,
+  ),
+];
+
+final List<Json> seedWatchlist = [
+  {'id': 'm11', 'addedAt': seedDate(5, 12, 0).toIso8601String()},
+  {'id': 'm9', 'addedAt': seedDate(30, 12, 0).toIso8601String()},
+  {'id': 'm13', 'addedAt': seedDate(2, 12, 0).toIso8601String()},
+];
