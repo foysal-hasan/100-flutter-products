@@ -1,0 +1,273 @@
+import 'package:tuneloft/core/core.dart';
+
+import 'lyrics_seed.dart';
+
+Json _artist(
+  String id,
+  String name,
+  String genre,
+  String home,
+  int listeners,
+  int color,
+  String bio, {
+  bool followed = false,
+}) => {
+  'id': id,
+  'name': name,
+  'genre': genre,
+  'home': home,
+  'listeners': listeners,
+  'color': color,
+  'bio': bio,
+  'isFollowed': followed,
+};
+
+final List<Json> artistSeed = [
+  _artist(
+    'a0',
+    'Ivory Tide',
+    'Dream pop',
+    'Port Hallow',
+    412000,
+    0xFF3B5BDB,
+    'Two sisters, one tape delay. Ivory Tide write songs in a boathouse and record them before the tide comes in.',
+    followed: true,
+  ),
+  _artist(
+    'a1',
+    'Marlo Vance',
+    'Soul',
+    'Aldermere',
+    893000,
+    0xFFE8590C,
+    'A bus driver for eleven years, Marlo wrote Concrete Bloom between stops. He still knows the timetable.',
+    followed: true,
+  ),
+  _artist(
+    'a2',
+    'The Soft Machines',
+    'Jazz',
+    'Velmora',
+    158000,
+    0xFF9C36B5,
+    'A trio of bakers who rehearse at four in the morning, when the ovens are warm and the street is quiet.',
+  ),
+  _artist(
+    'a3',
+    'Saga Lindholm',
+    'Folk',
+    'Upper Sarn',
+    276000,
+    0xFF0C8599,
+    'Songs about weather, ferries and grandparents, played on a guitar her uncle built from a church bench.',
+    followed: true,
+  ),
+  _artist(
+    'a4',
+    'Kofi & the Rays',
+    'Highlife',
+    'Kestrel Delta',
+    641000,
+    0xFFF08C00,
+    'Nine players, four horns, no sad endings. Kofi Asante started the band to play one wedding.',
+  ),
+  _artist(
+    'a5',
+    'Null Orchid',
+    'Electronic',
+    'Aldermere',
+    1240000,
+    0xFFC2255C,
+    'Null Orchid grows melodies out of broken software and always leaves one mistake in.',
+  ),
+  _artist(
+    'a6',
+    'Harbour Choir',
+    'Ambient',
+    'Senn',
+    97000,
+    0xFF495057,
+    'Thirty voices recorded in an empty dry dock. Best heard with the lights off.',
+  ),
+];
+
+/// Artist, title, genre, days since release, colour, motif, tempo, energy,
+/// saved, note and songs.
+const _albums = [
+  (
+    'a0',
+    'Paper Moons',
+    'Dream pop',
+    640,
+    0xFF3B5BDB,
+    'moons',
+    92,
+    .42,
+    true,
+    'Recorded in eleven nights with the window open.',
+    ['Low Lantern', 'Paper Moons', 'Salt Hair', 'Undertow', 'Seven Blue Doors'],
+  ),
+  (
+    'a1',
+    'Concrete Bloom',
+    'Soul',
+    410,
+    0xFFE8590C,
+    'bloom',
+    104,
+    .68,
+    true,
+    'A love letter to bus route 49.',
+    ['Rooftop Garden', 'Concrete Bloom', 'Bus 49', 'Kind Hands', 'Last Stop'],
+  ),
+  (
+    'a2',
+    'Night Bakery',
+    'Jazz',
+    900,
+    0xFF9C36B5,
+    'window',
+    78,
+    .3,
+    false,
+    'Brushes, upright bass and an oven timer on track two.',
+    ['Flour', 'Four in the Morning', 'Warm Light', 'Second Rise'],
+  ),
+  (
+    'a3',
+    'North by Heart',
+    'Folk',
+    520,
+    0xFF0C8599,
+    'birch',
+    84,
+    .34,
+    true,
+    'Sung in one take each, dogs included.',
+    ['Birch', 'North by Heart', 'First Snow', 'Ferry', 'Uncle\'s Bench'],
+  ),
+  (
+    'a4',
+    'Second Sun',
+    'Highlife',
+    300,
+    0xFFF08C00,
+    'rays',
+    122,
+    .86,
+    false,
+    'Forty minutes of brass and good news.',
+    ['Goldmine', 'Second Sun', 'Barefoot', 'Market Day'],
+  ),
+  (
+    'a5',
+    'Static Garden',
+    'Electronic',
+    210,
+    0xFFC2255C,
+    'glitch',
+    128,
+    .8,
+    false,
+    'Built from the error sounds of eleven old computers.',
+    ['Pollen', 'Static Garden', 'Error Bloom', 'Root Access'],
+  ),
+  (
+    'a6',
+    'Dry Dock',
+    'Ambient',
+    760,
+    0xFF495057,
+    'waves',
+    60,
+    .1,
+    false,
+    'One room, thirty voices, no words.',
+    ['Hull', 'Low Water', 'Lamp', 'Tide Table'],
+  ),
+  (
+    'a0',
+    'The Glass Pier',
+    'Dream pop',
+    12,
+    0xFF1098AD,
+    'pier',
+    98,
+    .5,
+    false,
+    'The first new songs in two years.',
+    ['Glass Pier', 'Slow Fireworks', 'Your Coat', 'Postcard'],
+  ),
+  (
+    'a1',
+    'Kind Hands, Live',
+    'Soul',
+    33,
+    0xFFD9480F,
+    'rings',
+    108,
+    .74,
+    false,
+    'One night at the Aldermere depot, with the drivers\' choir.',
+    ['Rooftop Garden (Live)', 'Kind Hands (Live)', 'Night Shift (Live)'],
+  ),
+];
+
+const _liked = {
+  'Paper Moons',
+  'Concrete Bloom',
+  'Bus 49',
+  'Ferry',
+  'First Snow',
+  'Second Sun',
+  'Static Garden',
+  'Warm Light',
+  'Slow Fireworks',
+  'Low Lantern',
+};
+
+String _artistName(String id) =>
+    artistSeed.firstWhere((a) => a['id'] == id)['name'] as String;
+
+final List<Json> albumSeed = [
+  for (final (i, album) in _albums.indexed)
+    {
+      'id': 'al$i',
+      'title': album.$2,
+      'artistId': album.$1,
+      'artist': _artistName(album.$1),
+      'genre': album.$3,
+      'releasedAt': DateTime.now()
+          .subtract(Duration(days: album.$4))
+          .toIso8601String(),
+      'color': album.$5,
+      'motif': album.$6,
+      'note': album.$10,
+      'isSaved': album.$9,
+    },
+];
+
+final List<Json> trackSeed = [
+  for (final (a, album) in _albums.indexed)
+    for (final (t, title) in album.$11.indexed)
+      () {
+        final seconds = 158 + (a * 13 + t * 29) % 110;
+        return {
+          'id': 't$a$t',
+          'title': title,
+          'artist': _artistName(album.$1),
+          'artistId': album.$1,
+          'album': album.$2,
+          'albumId': 'al$a',
+          'number': t + 1,
+          'genre': album.$3,
+          'color': album.$5,
+          'motif': album.$6,
+          'seconds': seconds,
+          'bpm': album.$7 + (t * 7) % 16 - 6,
+          'energy': (album.$8 + (t % 3 - 1) * .06).clamp(0.0, 1.0),
+          'lyrics': timedLyrics(title, seconds),
+          'isLiked': _liked.contains(title),
+        };
+      }(),
+];
