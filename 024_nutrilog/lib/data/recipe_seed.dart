@@ -1,0 +1,105 @@
+/// Name, servings, minutes, colour, ingredients in grams, steps.
+const recipeSeed = [
+  (
+    'Lentil coconut curry',
+    4,
+    35,
+    0xFFE08A1E,
+    {
+      'Red lentils, cooked': 720,
+      'Coconut milk': 400,
+      'Spinach': 200,
+      'Tomatoes': 400,
+      'Brown rice, cooked': 640,
+    },
+    [
+      'Soften onion and spices in a little oil.',
+      'Add tomatoes and lentils, simmer for 15 minutes.',
+      'Stir in coconut milk and spinach.',
+      'Serve over warm rice.',
+    ],
+  ),
+  (
+    'Overnight oats',
+    2,
+    5,
+    0xFF5B8DEF,
+    {
+      'Rolled oats': 120,
+      'Greek yogurt': 200,
+      'Whole milk': 240,
+      'Blueberries': 160,
+      'Honey': 20,
+    },
+    [
+      'Stir everything except the berries.',
+      'Chill overnight.',
+      'Top with blueberries before eating.',
+    ],
+  ),
+  (
+    'Salmon traybake',
+    2,
+    30,
+    0xFFE5674C,
+    {
+      'Salmon fillet': 280,
+      'Sweet potato': 400,
+      'Broccoli': 260,
+      'Olive oil': 20,
+    },
+    [
+      'Roast sweet potato at 200 C for 12 minutes.',
+      'Add salmon and broccoli with oil and lemon.',
+      'Roast for 14 more minutes.',
+    ],
+  ),
+  (
+    'Chicken quinoa bowl',
+    3,
+    25,
+    0xFF65A30D,
+    {
+      'Chicken breast': 420,
+      'Quinoa, cooked': 480,
+      'Avocado': 200,
+      'Tomatoes': 240,
+      'Feta': 90,
+    },
+    [
+      'Season and sear the chicken, then rest and slice.',
+      'Fold tomatoes and feta through the quinoa.',
+      'Top with chicken and avocado.',
+    ],
+  ),
+  (
+    'Turkish-style eggs',
+    2,
+    15,
+    0xFFD94F70,
+    {'Eggs': 200, 'Greek yogurt': 300, 'Olive oil': 20, 'Sourdough bread': 140},
+    [
+      'Beat garlic and salt into the yogurt.',
+      'Poach the eggs for three minutes.',
+      'Spoon over warm chilli oil and serve with toast.',
+    ],
+  ),
+  (
+    'Chickpea wraps',
+    2,
+    12,
+    0xFF8E6BBF,
+    {
+      'Chickpeas, cooked': 300,
+      'Tortilla wrap': 120,
+      'Hummus': 100,
+      'Garden salad': 160,
+      'Bell pepper': 120,
+    },
+    [
+      'Crisp the chickpeas in a hot pan with paprika.',
+      'Spread hummus over the wraps.',
+      'Fill, roll and halve.',
+    ],
+  ),
+];
